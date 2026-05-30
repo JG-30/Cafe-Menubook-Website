@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cafe Table Menu</title>
+    <link rel="stylesheet" href="styles.css?v=6">
+    <script defer src="app.js?v=6"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Table ordering</p>
+        <h1>Cafe Menu Book</h1>
+      </div>
+      <nav class="mode-tabs" aria-label="App mode">
+        <a href="#menu" data-view-link="menu">Menu</a>
+        <a href="#orders" data-view-link="orders">Orders</a>
+        <a href="#qr" data-view-link="qr">QR Codes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="customer-band" id="menu-view" data-view="menu">
+        <div class="customer-layout">
+          <aside class="order-panel" aria-label="Order summary">
+            <div>
+              <p class="eyebrow">Ordering for</p>
+              <label class="table-picker">
+                Table
+                <select id="table-select"></select>
+              </label>
+            </div>
+
+            <div class="cart-list" id="cart-list"></div>
+
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="cart-total">Rs 0</strong>
+            </div>
+
+            <label class="field">
+              Customer name
+              <input id="customer-name" type="text" placeholder="Optional">
+            </label>
+
+            <label class="field">
+              Note
+              <textarea id="order-note" rows="3" placeholder="Less sugar, no onion, etc."></textarea>
+            </label>
+
+            <button class="primary" id="place-order">Place order</button>
+            <p class="status" id="order-status" role="status"></p>
+          </aside>
+
+          <section class="menu-area" aria-label="Cafe menu">
+            <div class="menu-head">
+              <div>
+                <p class="eyebrow">Fresh today</p>
+                <h2>Choose your order</h2>
+              </div>
+              <div class="category-tabs" id="category-tabs"></div>
+            </div>
+            <div class="menu-grid" id="menu-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="admin-band hidden" id="orders-view" data-view="orders">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Kitchen counter</p>
+            <h2>Live orders</h2>
+          </div>
+          <button class="secondary" id="clear-orders">Clear completed</button>
+        </div>
+        <div class="orders-grid" id="orders-grid"></div>
+      </section>
+
+      <section class="admin-band hidden" id="qr-view" data-view="qr">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Print and place on tables</p>
+            <h2>Table QR codes</h2>
+          </div>
+          <div class="qr-controls">
+            <label class="field">
+              QR website address
+              <input id="qr-base-url" type="url" placeholder="http://192.168.1.35:3000">
+            </label>
+            <label class="table-count">
+              Tables
+              <input id="table-count" type="number" min="1" max="50" value="12">
+            </label>
+          </div>
+        </div>
+        <div class="qr-grid" id="qr-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>
